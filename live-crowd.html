@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Crowd Monitoring - Somnath Temple</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button class="sos-button" id="sos-btn">
+        <i class="fas fa-exclamation-triangle"></i> SOS
+    </button>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>श्री सोमनाथ मंदिर</h1>
+                <p>Shri Somnath Temple</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="virtual-queue.html">Virtual Queue</a></li>
+                <li><a href="live-crowd.html" class="active">Live Crowd</a></li>
+                <li><a href="index.html#facilities">Facilities</a></li>
+                <li><a href="index.html#parking">Parking</a></li>
+                <li><a href="index.html#live-darshan">Live Darshan</a></li>
+                <li><a href="devotee-login.html"><i class="fas fa-user"></i> Login</a></li>
+                <li><a href="admin-login.html" class="admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="gu">ગુજરાતી</option>
+                    </select>
+                </div>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 100px;">
+        <section class="live-crowd-section">
+            <h1><i class="fas fa-users"></i> Live Crowd Monitoring</h1>
+            <p class="subtitle">Real-time crowd density and wait time updates</p>
+
+            <!-- Live Update Indicator -->
+            <div class="live-indicator">
+                <span class="pulse"></span>
+                <span>Live Updates • Last updated: <span id="last-update">Just now</span></span>
+            </div>
+
+            <!-- Crowd Heatmap -->
+            <div class="heatmap-container">
+                <h2>Temple Crowd Density Map</h2>
+                <div class="heatmap">
+                    <div class="heatmap-area low" style="top: 10%; left: 50%;" data-area="Parking Zone A">
+                        <div class="area-marker">
+                            <i class="fas fa-parking"></i>
+                            <span>Parking A</span>
+                            <div class="density-badge low">Low</div>
+                        </div>
+                    </div>
+                    <div class="heatmap-area high" style="top: 30%; left: 50%;" data-area="Main Entrance">
+                        <div class="area-marker">
+                            <i class="fas fa-door-open"></i>
+                            <span>Main Entrance</span>
+                            <div class="density-badge high">High</div>
+                        </div>
+                    </div>
+                    <div class="heatmap-area high" style="top: 50%; left: 50%;" data-area="Sanctum">
+                        <div class="area-marker">
+                            <i class="fas fa-om"></i>
+                            <span>Sanctum</span>
+                            <div class="density-badge high">High</div>
+                        </div>
+                    </div>
+                    <div class="heatmap-area medium" style="top: 50%; left: 25%;" data-area="Toilets">
+                        <div class="area-marker">
+                            <i class="fas fa-restroom"></i>
+                            <span>Toilets</span>
+                            <div class="density-badge medium">Medium</div>
+                        </div>
+                    </div>
+                    <div class="heatmap-area low" style="top: 50%; left: 75%;" data-area="Medical">
+                        <div class="area-marker">
+                            <i class="fas fa-first-aid"></i>
+                            <span>Medical</span>
+                            <div class="density-badge low">Low</div>
+                        </div>
+                    </div>
+                    <div class="heatmap-area medium" style="top: 70%; left: 50%;" data-area="Prasadam">
+                        <div class="area-marker">
+                            <i class="fas fa-utensils"></i>
+                            <span>Prasadam</span>
+                            <div class="density-badge medium">Medium</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="heatmap-legend">
+                    <h4>Density Legend</h4>
+                    <div class="legend-item">
+                        <span class="legend-color low"></span>
+                        <span>Low (0-30%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color medium"></span>
+                        <span>Medium (31-70%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color high"></span>
+                        <span>High (71-100%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area-wise Details -->
+            <div class="area-details">
+                <h2>Area-wise Crowd Status</h2>
+                <div class="area-grid">
+                    <div class="area-card">
+                        <div class="area-header high">
+                            <i class="fas fa-door-open"></i>
+                            <h3>Main Entrance</h3>
+                        </div>
+                        <div class="area-stats">
+                            <div class="stat">
+                                <span class="stat-label">Current Capacity</span>
+                                <span class="stat-value">85%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">People Count</span>
+                                <span class="stat-value">~340</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Wait Time</span>
+                                <span class="stat-value">45 mins</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Entry Rate</span>
+                                <span class="stat-value">8/min</span>
+                            </div>
+                        </div>
+                        <div class="capacity-bar">
+                            <div class="capacity-fill high" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="area-card">
+                        <div class="area-header high">
+                            <i class="fas fa-om"></i>
+                            <h3>Sanctum Area</h3>
+                        </div>
+                        <div class="area-stats">
+                            <div class="stat">
+                                <span class="stat-label">Current Capacity</span>
+                                <span class="stat-value">78%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">People Count</span>
+                                <span class="stat-value">~195</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Wait Time</span>
+                                <span class="stat-value">35 mins</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Darshan Rate</span>
+                                <span class="stat-value">6/min</span>
+                            </div>
+                        </div>
+                        <div class="capacity-bar">
+                            <div class="capacity-fill high" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <div class="area-card">
+                        <div class="area-header medium">
+                            <i class="fas fa-utensils"></i>
+                            <h3>Prasadam Counter</h3>
+                        </div>
+                        <div class="area-stats">
+                            <div class="stat">
+                                <span class="stat-label">Current Capacity</span>
+                                <span class="stat-value">45%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">People Count</span>
+                                <span class="stat-value">~68</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Wait Time</span>
+                                <span class="stat-value">12 mins</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Service Rate</span>
+                                <span class="stat-value">5/min</span>
+                            </div>
+                        </div>
+                        <div class="capacity-bar">
+                            <div class="capacity-fill medium" style="width: 45%"></div>
+                        </div>
+                    </div>
+
+                    <div class="area-card">
+                        <div class="area-header low">
+                            <i class="fas fa-parking"></i>
+                            <h3>Parking Areas</h3>
+                        </div>
+                        <div class="area-stats">
+                            <div class="stat">
+                                <span class="stat-label">Current Capacity</span>
+                                <span class="stat-value">32%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Vehicles</span>
+                                <span class="stat-value">128/400</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Available Slots</span>
+                                <span class="stat-value">272</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Nearest Zone</span>
+                                <span class="stat-value">Zone A</span>
+                            </div>
+                        </div>
+                        <div class="capacity-bar">
+                            <div class="capacity-fill low" style="width: 32%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Predictions -->
+            <div class="predictions">
+                <h2><i class="fas fa-brain"></i> AI-Powered Crowd Predictions</h2>
+                <div class="prediction-grid">
+                    <div class="prediction-card">
+                        <h3>Next Hour Forecast</h3>
+                        <canvas id="hourlyChart"></canvas>
+                        <p class="prediction-text">Crowd expected to <strong>decrease</strong> by 15% in the next hour</p>
+                    </div>
+                    <div class="prediction-card">
+                        <h3>Today's Trend</h3>
+                        <canvas id="dailyChart"></canvas>
+                        <p class="prediction-text">Peak hours: <strong>10 AM - 12 PM</strong> and <strong>6 PM - 8 PM</strong></p>
+                    </div>
+                </div>
+                <div class="best-time">
+                    <h3><i class="fas fa-lightbulb"></i> Best Time to Visit Today</h3>
+                    <div class="time-slots">
+                        <div class="time-slot recommended">
+                            <i class="fas fa-star"></i>
+                            <span>2:00 PM - 4:00 PM</span>
+                            <small>Lowest crowd expected</small>
+                        </div>
+                        <div class="time-slot good">
+                            <i class="fas fa-check"></i>
+                            <span>6:00 AM - 8:00 AM</span>
+                            <small>Moderate crowd</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic & Weather -->
+            <div class="external-factors">
+                <div class="traffic-info">
+                    <h3><i class="fas fa-traffic-light"></i> Traffic Status</h3>
+                    <div class="traffic-status moderate">
+                        <i class="fas fa-car"></i>
+                        <span>Moderate Traffic</span>
+                    </div>
+                    <p>Average travel time from city center: <strong>25 minutes</strong></p>
+                    <button class="cta-button">View Traffic Map</button>
+                </div>
+                <div class="weather-info">
+                    <h3><i class="fas fa-cloud-sun"></i> Weather Update</h3>
+                    <div class="weather-display">
+                        <i class="fas fa-sun"></i>
+                        <span class="temperature">28°C</span>
+                    </div>
+                    <p>Clear sky, pleasant weather for visit</p>
+                    <small>Last updated: 10 mins ago</small>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="alerts-section">
+                <h3><i class="fas fa-bell"></i> Active Alerts</h3>
+                <div class="alert warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>High Crowd Alert</strong>
+                        <p>Main entrance experiencing high footfall. Consider using side entrance.</p>
+                    </div>
+                </div>
+                <div class="alert info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Parking Update</strong>
+                        <p>Zone A parking filling up fast. Zone B has ample space available.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Shree Somnath Trust,<br>
+                Somnath, Veraval, Gujarat 362268<br>
+                Phone: +91-2876-233200<br>
+                Email: info@somnathtemple.org</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="virtual-queue.html">Virtual Queue</a></li>
+                    <li><a href="live-crowd.html">Live Crowd</a></li>
+                    <li><a href="admin-dashboard.html">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shree Somnath Trust. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- SOS Modal -->
+    <div class="modal" id="sos-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle"></i> Emergency Assistance</h2>
+            <div class="emergency-options">
+                <button class="emergency-btn medical">
+                    <i class="fas fa-ambulance"></i>
+                    <span>Medical Emergency</span>
+                </button>
+                <button class="emergency-btn security">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Security Help</span>
+                </button>
+                <button class="emergency-btn lost">
+                    <i class="fas fa-search-location"></i>
+                    <span>Lost Person</span>
+                </button>
+                <button class="emergency-btn fire">
+                    <i class="fas fa-fire-extinguisher"></i>
+                    <span>Fire/Evacuation</span>
+                </button>
+            </div>
+            <div class="emergency-contacts">
+                <h3>Emergency Contacts</h3>
+                <p><i class="fas fa-phone"></i> Temple Security: <strong>+91-2876-233200</strong></p>
+                <p><i class="fas fa-phone"></i> Medical: <strong>+91-2876-233201</strong></p>
+                <p><i class="fas fa-phone"></i> Police: <strong>100</strong></p>
+                <p><i class="fas fa-phone"></i> Ambulance: <strong>108</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script src="live-crowd.js"></script>
+</body>
+</html>

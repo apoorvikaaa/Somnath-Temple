@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Queue - Somnath Temple</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button class="sos-button" id="sos-btn">
+        <i class="fas fa-exclamation-triangle"></i> SOS
+    </button>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>श्री सोमनाथ मंदिर</h1>
+                <p>Shri Somnath Temple</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="virtual-queue.html" class="active">Virtual Queue</a></li>
+                <li><a href="live-crowd.html">Live Crowd</a></li>
+                <li><a href="index.html#facilities">Facilities</a></li>
+                <li><a href="index.html#parking">Parking</a></li>
+                <li><a href="index.html#live-darshan">Live Darshan</a></li>
+                <li><a href="devotee-login.html"><i class="fas fa-user"></i> Login</a></li>
+                <li><a href="admin-login.html" class="admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="gu">ગુજરાતી</option>
+                    </select>
+                </div>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 100px;">
+        <section class="virtual-queue-section">
+            <h1><i class="fas fa-qrcode"></i> Virtual Queue System</h1>
+            <p class="subtitle">Book your darshan slot and skip the physical queue</p>
+
+            <div class="queue-container">
+                <!-- Booking Form -->
+                <div class="queue-booking">
+                    <h2>Book Your Slot</h2>
+                    <form id="virtual-queue-form">
+                        <div class="form-group">
+                            <label for="visitor-name">Full Name *</label>
+                            <input type="text" id="visitor-name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visitor-phone">Mobile Number *</label>
+                            <input type="tel" id="visitor-phone" pattern="[0-9]{10}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visitor-email">Email</label>
+                            <input type="email" id="visitor-email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visit-date">Visit Date *</label>
+                            <input type="date" id="visit-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time-slot">Preferred Time Slot *</label>
+                            <select id="time-slot" required>
+                                <option value="">-- Select Time Slot --</option>
+                                <option value="06:00-08:00">06:00 AM - 08:00 AM (Available: 45)</option>
+                                <option value="08:00-10:00">08:00 AM - 10:00 AM (Available: 12)</option>
+                                <option value="10:00-12:00">10:00 AM - 12:00 PM (Full)</option>
+                                <option value="12:00-14:00">12:00 PM - 02:00 PM (Available: 28)</option>
+                                <option value="16:00-18:00">04:00 PM - 06:00 PM (Available: 35)</option>
+                                <option value="18:00-20:00">06:00 PM - 08:00 PM (Available: 8)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="num-visitors">Number of Visitors *</label>
+                            <input type="number" id="num-visitors" min="1" max="10" value="1" required>
+                        </div>
+
+                        <div class="form-group" id="priority">
+                            <label>
+                                <input type="checkbox" id="priority-booking">
+                                Priority Booking (Senior Citizen / Differently-abled)
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="wheelchair-access">
+                                Wheelchair Access Required
+                            </label>
+                        </div>
+
+                        <button type="submit" class="cta-button">
+                            <i class="fas fa-ticket-alt"></i> Book Slot
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Current Queue Status -->
+                <div class="queue-status">
+                    <h2>Current Queue Status</h2>
+                    
+                    <div class="status-card">
+                        <h3>General Queue</h3>
+                        <div class="queue-number">156</div>
+                        <p>People in queue</p>
+                        <p class="wait-time">Estimated Wait: <strong>45 mins</strong></p>
+                    </div>
+
+                    <div class="status-card priority-card">
+                        <h3>Priority Queue</h3>
+                        <div class="queue-number">12</div>
+                        <p>People in queue</p>
+                        <p class="wait-time">Estimated Wait: <strong>15 mins</strong></p>
+                    </div>
+
+                    <div class="slot-availability">
+                        <h3>Today's Slot Availability</h3>
+                        <div class="slot-bar">
+                            <div class="slot-item available">
+                                <span>6-8 AM</span>
+                                <div class="slot-fill" style="width: 45%"></div>
+                            </div>
+                            <div class="slot-item limited">
+                                <span>8-10 AM</span>
+                                <div class="slot-fill" style="width: 88%"></div>
+                            </div>
+                            <div class="slot-item full">
+                                <span>10-12 PM</span>
+                                <div class="slot-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="slot-item available">
+                                <span>12-2 PM</span>
+                                <div class="slot-fill" style="width: 72%"></div>
+                            </div>
+                            <div class="slot-item available">
+                                <span>4-6 PM</span>
+                                <div class="slot-fill" style="width: 65%"></div>
+                            </div>
+                            <div class="slot-item limited">
+                                <span>6-8 PM</span>
+                                <div class="slot-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefits">
+                        <h3>Benefits of Virtual Queue</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Skip physical queue</li>
+                            <li><i class="fas fa-check-circle"></i> QR code entry</li>
+                            <li><i class="fas fa-check-circle"></i> SMS & email notifications</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time wait updates</li>
+                            <li><i class="fas fa-check-circle"></i> Priority for elderly</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-edit"></i>
+                        <h3>Book Online</h3>
+                        <p>Fill the form and select your preferred time slot</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Receive QR Code</h3>
+                        <p>Get QR code via SMS & email</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-bell"></i>
+                        <h3>Get Notified</h3>
+                        <p>Receive alerts 30 mins before your slot</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <i class="fas fa-qrcode"></i>
+                        <h3>Scan & Enter</h3>
+                        <p>Show QR code at entrance for quick entry</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Check Booking Status -->
+            <div class="check-booking">
+                <h2>Check Your Booking</h2>
+                <div class="booking-check-form">
+                    <input type="text" id="booking-id" placeholder="Enter Booking ID or Mobile Number">
+                    <button class="cta-button"><i class="fas fa-search"></i> Check Status</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Shree Somnath Trust,<br>
+                Somnath, Veraval, Gujarat 362268<br>
+                Phone: +91-2876-233200<br>
+                Email: info@somnathtemple.org</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="virtual-queue.html">Virtual Queue</a></li>
+                    <li><a href="live-crowd.html">Live Crowd</a></li>
+                    <li><a href="admin-dashboard.html">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shree Somnath Trust. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Toggle -->
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- SOS Modal -->
+    <div class="modal" id="sos-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle"></i> Emergency Assistance</h2>
+            <div class="emergency-options">
+                <button class="emergency-btn medical">
+                    <i class="fas fa-ambulance"></i>
+                    <span>Medical Emergency</span>
+                </button>
+                <button class="emergency-btn security">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Security Help</span>
+                </button>
+                <button class="emergency-btn lost">
+                    <i class="fas fa-search-location"></i>
+                    <span>Lost Person</span>
+                </button>
+                <button class="emergency-btn fire">
+                    <i class="fas fa-fire-extinguisher"></i>
+                    <span>Fire/Evacuation</span>
+                </button>
+            </div>
+            <div class="emergency-contacts">
+                <h3>Emergency Contacts</h3>
+                <p><i class="fas fa-phone"></i> Temple Security: <strong>+91-2876-233200</strong></p>
+                <p><i class="fas fa-phone"></i> Medical: <strong>+91-2876-233201</strong></p>
+                <p><i class="fas fa-phone"></i> Police: <strong>100</strong></p>
+                <p><i class="fas fa-phone"></i> Ambulance: <strong>108</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="virtual-queue.js"></script>
+</body>
+</html>

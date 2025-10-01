@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somnath Temple - Smart Crowd Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Emergency SOS Button -->
+    <button class="sos-button" id="sos-btn">
+        <i class="fas fa-exclamation-triangle"></i> SOS
+    </button>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>श्री सोमनाथ मंदिर</h1>
+                <p>Shri Somnath Temple</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="virtual-queue.html">Virtual Queue</a></li>
+                <li><a href="live-crowd.html">Live Crowd</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#parking">Parking</a></li>
+                <li><a href="#live-darshan">Live Darshan</a></li>
+                <li><a href="devotee-login.html"><i class="fas fa-user"></i> Login</a></li>
+                <li><a href="admin-login.html" class="admin-link"><i class="fas fa-shield-alt"></i> Admin</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="language-selector">
+                    <i class="fas fa-globe"></i>
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="gu">ગુજરાતી</option>
+                    </select>
+                </div>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Somnath Temple</h1>
+                <p>Experience divine blessings with our crowd management system</p>
+                <a href="#crowd-status" class="cta-button">Check Crowd Status</a>
+            </div>
+        </section>
+
+        <!-- Quick Access Features -->
+        <section class="quick-features">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-qrcode"></i>
+                    <h3>Virtual Queue</h3>
+                    <p>Book your darshan slot with QR code entry</p>
+                    <a href="virtual-queue.html" class="feature-link">Book Now</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Live Crowd Status</h3>
+                    <p>Real-time crowd density & wait times</p>
+                    <a href="live-crowd.html" class="feature-link">View Now</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-parking"></i>
+                    <h3>Smart Parking</h3>
+                    <p>Find nearest available parking slot</p>
+                    <a href="#parking" class="feature-link">Check Parking</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Temple Navigation</h3>
+                    <p>Interactive map with all facilities</p>
+                    <a href="#facilities" class="feature-link">Explore Map</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Live Darshan</h3>
+                    <p>Watch live temple rituals online</p>
+                    <a href="#live-darshan" class="feature-link">Watch Live</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wheelchair"></i>
+                    <h3>Accessibility</h3>
+                    <p>Priority booking for elderly & differently-abled</p>
+                    <a href="virtual-queue.html#priority" class="feature-link">Priority Booking</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="crowd-status" class="crowd-status">
+            <h2>Live Crowd Status</h2>
+            <div class="status-container">
+                <div class="status-card">
+                    <i class="fas fa-door-open"></i>
+                    <h3>Main Entrance</h3>
+                    <div class="crowd-level high">High</div>
+                    <p>Wait Time: ~45 mins</p>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" style="width: 85%"></div>
+                    </div>
+                    <small>85% Capacity</small>
+                </div>
+                <div class="status-card">
+                    <i class="fas fa-om"></i>
+                    <h3>Sanctum Area</h3>
+                    <div class="crowd-level medium">Medium</div>
+                    <p>Wait Time: ~30 mins</p>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" style="width: 60%"></div>
+                    </div>
+                    <small>60% Capacity</small>
+                </div>
+                <div class="status-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Prasadam Counter</h3>
+                    <div class="crowd-level low">Low</div>
+                    <p>Wait Time: ~5 mins</p>
+                    <div class="capacity-bar">
+                        <div class="capacity-fill" style="width: 30%"></div>
+                    </div>
+                    <small>30% Capacity</small>
+                </div>
+            </div>
+            <div class="ai-prediction">
+                <h3><i class="fas fa-brain"></i> AI Crowd Prediction</h3>
+                <p>Based on historical data and current trends, crowd is expected to decrease after 4:00 PM</p>
+                <canvas id="crowdChart"></canvas>
+            </div>
+        </section>
+
+        <section id="darshan-booking" class="booking">
+            <h2>Darshan Booking</h2>
+            <div class="booking-container">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="date">Select Date:</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time-slot">Select Time Slot:</label>
+                        <select id="time-slot" name="time-slot" required>
+                            <option value="">-- Select Time Slot --</option>
+                            <option value="06:00-08:00">06:00 AM - 08:00 AM</option>
+                            <option value="08:00-10:00">08:00 AM - 10:00 AM</option>
+                            <option value="10:00-12:00">10:00 AM - 12:00 PM</option>
+                            <option value="16:00-18:00">04:00 PM - 06:00 PM</option>
+                            <option value="18:00-20:00">06:00 PM - 08:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="devotees">Number of Devotees:</label>
+                        <input type="number" id="devotees" name="devotees" min="1" max="10" required>
+                    </div>
+                    <button type="submit" class="cta-button">Book Darshan</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Interactive Temple Map -->
+        <section id="facilities" class="facilities">
+            <h2><i class="fas fa-map-marked-alt"></i> Temple Facilities & Navigation</h2>
+            <div class="map-container">
+                <div class="temple-map">
+                    <img src="https://via.placeholder.com/800x600/e8e8e8/333?text=Interactive+Temple+Map" alt="Temple Map">
+                    <div class="map-marker" style="top: 30%; left: 50%;" data-facility="Main Sanctum">
+                        <i class="fas fa-om"></i>
+                    </div>
+                    <div class="map-marker" style="top: 60%; left: 30%;" data-facility="Toilets">
+                        <i class="fas fa-restroom"></i>
+                    </div>
+                    <div class="map-marker" style="top: 60%; left: 70%;" data-facility="Medical">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <div class="map-marker" style="top: 80%; left: 50%;" data-facility="Prasadam">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                </div>
+                <div class="facilities-list">
+                    <h3>Available Facilities</h3>
+                    <ul>
+                        <li><i class="fas fa-restroom"></i> Toilets (4 locations)</li>
+                        <li><i class="fas fa-tint"></i> Drinking Water (6 points)</li>
+                        <li><i class="fas fa-first-aid"></i> Medical Aid (2 centers)</li>
+                        <li><i class="fas fa-shoe-prints"></i> Shoe Stands (3 locations)</li>
+                        <li><i class="fas fa-utensils"></i> Prasadam Counters (2 locations)</li>
+                        <li><i class="fas fa-wheelchair"></i> Wheelchair Access</li>
+                        <li><i class="fas fa-baby"></i> Mother & Child Room</li>
+                        <li><i class="fas fa-phone-alt"></i> Help Desk (Main Entrance)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Parking -->
+        <section id="parking" class="parking">
+            <h2><i class="fas fa-parking"></i> Smart Parking System</h2>
+            <div class="parking-grid">
+                <div class="parking-zone">
+                    <h3>Zone A - Main Parking</h3>
+                    <div class="parking-status available">
+                        <i class="fas fa-car"></i>
+                        <p>Available: <strong>45/200</strong></p>
+                    </div>
+                    <p class="distance"><i class="fas fa-walking"></i> 2 min walk to entrance</p>
+                    <button class="cta-button">Navigate</button>
+                </div>
+                <div class="parking-zone">
+                    <h3>Zone B - East Parking</h3>
+                    <div class="parking-status limited">
+                        <i class="fas fa-car"></i>
+                        <p>Available: <strong>12/150</strong></p>
+                    </div>
+                    <p class="distance"><i class="fas fa-walking"></i> 5 min walk to entrance</p>
+                    <button class="cta-button">Navigate</button>
+                </div>
+                <div class="parking-zone">
+                    <h3>Zone C - VIP Parking</h3>
+                    <div class="parking-status full">
+                        <i class="fas fa-car"></i>
+                        <p>Available: <strong>0/50</strong></p>
+                    </div>
+                    <p class="distance"><i class="fas fa-walking"></i> 1 min walk to entrance</p>
+                    <button class="cta-button" disabled>Full</button>
+                </div>
+            </div>
+            <div class="shuttle-info">
+                <h3><i class="fas fa-bus"></i> Shuttle Service</h3>
+                <p>Free shuttle buses running every 15 minutes from parking zones to temple entrance</p>
+                <p><strong>Next shuttle:</strong> 5 minutes</p>
+            </div>
+        </section>
+
+        <!-- Live Darshan Stream -->
+        <section id="live-darshan" class="live-darshan">
+            <h2><i class="fas fa-video"></i> Live Darshan</h2>
+            <div class="live-stream-container">
+                <div class="video-placeholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Live Stream Starting Soon</p>
+                    <button class="cta-button">Watch Live</button>
+                </div>
+                <div class="stream-info">
+                    <h3>Daily Aarti Timings</h3>
+                    <ul>
+                        <li><strong>Morning Aarti:</strong> 7:00 AM</li>
+                        <li><strong>Madhyanha Aarti:</strong> 12:00 PM</li>
+                        <li><strong>Evening Aarti:</strong> 7:00 PM</li>
+                        <li><strong>Shayan Aarti:</strong> 9:30 PM</li>
+                    </ul>
+                    <div class="donation-section">
+                        <h3>Support Temple</h3>
+                        <button class="cta-button"><i class="fas fa-donate"></i> Donate Online</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="guidelines" class="guidelines">
+            <h2>Temple Guidelines</h2>
+            <div class="guidelines-container">
+                <div class="guideline">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Dress Code</h3>
+                    <p>Traditional Indian attire is preferred. Please dress modestly.</p>
+                </div>
+                <div class="guideline">
+                    <i class="fas fa-ban"></i>
+                    <h3>Prohibited Items</h3>
+                    <p>Mobile phones, cameras, and electronic devices are not allowed inside the temple.</p>
+                </div>
+                <div class="guideline">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Security Check</h3>
+                    <p>All visitors must go through security screening.</p>
+                </div>
+                <div class="guideline">
+                    <i class="fas fa-clock"></i>
+                    <h3>Temple Timings</h3>
+                    <p>Open daily from 6:00 AM to 9:30 PM</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Shree Somnath Trust,<br>
+                Somnath, Veraval, Gujarat 362268<br>
+                Phone: +91-2876-233200<br>
+                Email: info@somnathtemple.org</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#crowd-status">Crowd Status</a></li>
+                    <li><a href="#darshan-booking">Darshan Booking</a></li>
+                    <li><a href="#guidelines">Guidelines</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shree Somnath Trust. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbot-widget">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> Temple Assistant</h4>
+            <button class="chatbot-close" id="chatbot-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="bot-message">
+                <p>Namaste! How can I help you today?</p>
+                <div class="quick-replies">
+                    <button class="quick-reply">Darshan timings</button>
+                    <button class="quick-reply">Crowd status</button>
+                    <button class="quick-reply">Parking info</button>
+                    <button class="quick-reply">Facilities</button>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input-field" placeholder="Type your message...">
+            <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- SOS Modal -->
+    <div class="modal" id="sos-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle"></i> Emergency Assistance</h2>
+            <div class="emergency-options">
+                <button class="emergency-btn medical">
+                    <i class="fas fa-ambulance"></i>
+                    <span>Medical Emergency</span>
+                </button>
+                <button class="emergency-btn security">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Security Help</span>
+                </button>
+                <button class="emergency-btn lost">
+                    <i class="fas fa-search-location"></i>
+                    <span>Lost Person</span>
+                </button>
+                <button class="emergency-btn fire">
+                    <i class="fas fa-fire-extinguisher"></i>
+                    <span>Fire/Evacuation</span>
+                </button>
+            </div>
+            <div class="emergency-contacts">
+                <h3>Emergency Contacts</h3>
+                <p><i class="fas fa-phone"></i> Temple Security: <strong>+91-2876-233200</strong></p>
+                <p><i class="fas fa-phone"></i> Medical: <strong>+91-2876-233201</strong></p>
+                <p><i class="fas fa-phone"></i> Police: <strong>100</strong></p>
+                <p><i class="fas fa-phone"></i> Ambulance: <strong>108</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

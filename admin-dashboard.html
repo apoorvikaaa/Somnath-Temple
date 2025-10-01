@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Somnath Temple</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h2>श्री सोमनाथ मंदिर</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#crowd-control"><i class="fas fa-users-cog"></i> Crowd Control</a>
+                <a href="#queue-management"><i class="fas fa-list-ol"></i> Queue Management</a>
+                <a href="#cctv"><i class="fas fa-video"></i> CCTV Surveillance</a>
+                <a href="#staff"><i class="fas fa-user-tie"></i> Staff Management</a>
+                <a href="#analytics"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="#incidents"><i class="fas fa-exclamation-circle"></i> Incidents</a>
+                <a href="#settings"><i class="fas fa-cog"></i> Settings</a>
+                <a href="index.html" class="logout"><i class="fas fa-sign-out-alt"></i> Back to Site</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1>Dashboard Overview</h1>
+                <div class="admin-user">
+                    <span>Admin User</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <!-- Key Metrics -->
+            <section class="metrics">
+                <div class="metric-card">
+                    <div class="metric-icon visitors">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-data">
+                        <h3>Today's Visitors</h3>
+                        <p class="metric-value">2,847</p>
+                        <span class="metric-change positive">+12% from yesterday</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon queue">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="metric-data">
+                        <h3>Avg Wait Time</h3>
+                        <p class="metric-value">38 mins</p>
+                        <span class="metric-change negative">+5 mins from avg</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon capacity">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="metric-data">
+                        <h3>Current Capacity</h3>
+                        <p class="metric-value">72%</p>
+                        <span class="metric-change warning">Near capacity</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bookings">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="metric-data">
+                        <h3>Virtual Bookings</h3>
+                        <p class="metric-value">456</p>
+                        <span class="metric-change positive">+28% from last week</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Monitoring -->
+            <section class="monitoring">
+                <div class="monitoring-panel">
+                    <h2><i class="fas fa-eye"></i> Real-time Monitoring</h2>
+                    <div class="monitoring-grid">
+                        <div class="monitor-card alert-high">
+                            <h3>Main Entrance</h3>
+                            <div class="monitor-status">
+                                <span class="status-indicator high"></span>
+                                <span>High Density</span>
+                            </div>
+                            <p>Current: <strong>340 people</strong></p>
+                            <p>Capacity: <strong>85%</strong></p>
+                            <button class="action-btn">Deploy Staff</button>
+                        </div>
+                        <div class="monitor-card alert-medium">
+                            <h3>Sanctum Area</h3>
+                            <div class="monitor-status">
+                                <span class="status-indicator medium"></span>
+                                <span>Medium Density</span>
+                            </div>
+                            <p>Current: <strong>195 people</strong></p>
+                            <p>Capacity: <strong>65%</strong></p>
+                            <button class="action-btn">Monitor</button>
+                        </div>
+                        <div class="monitor-card alert-low">
+                            <h3>Parking Zones</h3>
+                            <div class="monitor-status">
+                                <span class="status-indicator low"></span>
+                                <span>Low Density</span>
+                            </div>
+                            <p>Occupied: <strong>128/400</strong></p>
+                            <p>Capacity: <strong>32%</strong></p>
+                            <button class="action-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CCTV Feed -->
+                <div class="cctv-panel">
+                    <h2><i class="fas fa-video"></i> Live CCTV Feeds</h2>
+                    <div class="cctv-grid">
+                        <div class="cctv-feed">
+                            <div class="feed-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>Camera 1 - Main Entrance</p>
+                            </div>
+                            <div class="feed-controls">
+                                <button><i class="fas fa-expand"></i></button>
+                                <button><i class="fas fa-camera"></i></button>
+                            </div>
+                        </div>
+                        <div class="cctv-feed">
+                            <div class="feed-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>Camera 2 - Sanctum</p>
+                            </div>
+                            <div class="feed-controls">
+                                <button><i class="fas fa-expand"></i></button>
+                                <button><i class="fas fa-camera"></i></button>
+                            </div>
+                        </div>
+                        <div class="cctv-feed">
+                            <div class="feed-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>Camera 3 - Parking</p>
+                            </div>
+                            <div class="feed-controls">
+                                <button><i class="fas fa-expand"></i></button>
+                                <button><i class="fas fa-camera"></i></button>
+                            </div>
+                        </div>
+                        <div class="cctv-feed">
+                            <div class="feed-placeholder">
+                                <i class="fas fa-video"></i>
+                                <p>Camera 4 - Exit Gate</p>
+                            </div>
+                            <div class="feed-controls">
+                                <button><i class="fas fa-expand"></i></button>
+                                <button><i class="fas fa-camera"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Queue Management -->
+            <section class="queue-management-section">
+                <h2><i class="fas fa-list-ol"></i> Queue Management</h2>
+                <div class="queue-controls">
+                    <div class="queue-stats">
+                        <div class="queue-stat">
+                            <h4>General Queue</h4>
+                            <p class="queue-count">156</p>
+                            <p>Avg Wait: 45 mins</p>
+                            <button class="control-btn">Adjust Flow</button>
+                        </div>
+                        <div class="queue-stat">
+                            <h4>Priority Queue</h4>
+                            <p class="queue-count">12</p>
+                            <p>Avg Wait: 15 mins</p>
+                            <button class="control-btn">Adjust Flow</button>
+                        </div>
+                        <div class="queue-stat">
+                            <h4>Virtual Queue</h4>
+                            <p class="queue-count">89</p>
+                            <p>Active Bookings</p>
+                            <button class="control-btn">View All</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Staff Management -->
+            <section class="staff-section">
+                <h2><i class="fas fa-user-tie"></i> Staff Deployment</h2>
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <h4>Security Personnel</h4>
+                        <p>On Duty: <strong>24/30</strong></p>
+                        <p>Available: <strong>6</strong></p>
+                        <button class="action-btn">Deploy</button>
+                    </div>
+                    <div class="staff-card">
+                        <h4>Volunteers</h4>
+                        <p>On Duty: <strong>18/25</strong></p>
+                        <p>Available: <strong>7</strong></p>
+                        <button class="action-btn">Deploy</button>
+                    </div>
+                    <div class="staff-card">
+                        <h4>Medical Staff</h4>
+                        <p>On Duty: <strong>4/6</strong></p>
+                        <p>Available: <strong>2</strong></p>
+                        <button class="action-btn">Deploy</button>
+                    </div>
+                    <div class="staff-card">
+                        <h4>Cleaning Staff</h4>
+                        <p>On Duty: <strong>12/15</strong></p>
+                        <p>Available: <strong>3</strong></p>
+                        <button class="action-btn">Deploy</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics -->
+            <section class="analytics-section">
+                <h2><i class="fas fa-chart-line"></i> Analytics & Insights</h2>
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Visitor Trend (Last 7 Days)</h3>
+                        <canvas id="visitorTrendChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Peak Hours Analysis</h3>
+                        <canvas id="peakHoursChart"></canvas>
+                    </div>
+                </div>
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Booking Sources</h3>
+                        <canvas id="bookingSourceChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Crowd Prediction (Next 24 Hours)</h3>
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Incidents & Alerts -->
+            <section class="incidents-section">
+                <h2><i class="fas fa-exclamation-circle"></i> Recent Incidents & Alerts</h2>
+                <div class="incidents-list">
+                    <div class="incident-item high-priority">
+                        <div class="incident-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="incident-details">
+                            <h4>Medical Emergency</h4>
+                            <p>Elderly visitor required assistance at Sanctum area</p>
+                            <small>15 mins ago • Status: Resolved</small>
+                        </div>
+                        <button class="view-btn">View</button>
+                    </div>
+                    <div class="incident-item medium-priority">
+                        <div class="incident-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="incident-details">
+                            <h4>Crowd Surge Alert</h4>
+                            <p>Main entrance exceeded 80% capacity</p>
+                            <small>1 hour ago • Status: Monitoring</small>
+                        </div>
+                        <button class="view-btn">View</button>
+                    </div>
+                    <div class="incident-item low-priority">
+                        <div class="incident-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <div class="incident-details">
+                            <h4>Lost Child Report</h4>
+                            <p>Child reunited with parents at help desk</p>
+                            <small>2 hours ago • Status: Resolved</small>
+                        </div>
+                        <button class="view-btn">View</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="quick-action-btn emergency">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Broadcast Alert</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-door-closed"></i>
+                        <span>Close Entry Gate</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-route"></i>
+                        <span>Activate Alternate Route</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-ban"></i>
+                        <span>Stop New Bookings</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-phone-volume"></i>
+                        <span>Call Emergency Services</span>
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-file-export"></i>
+                        <span>Export Reports</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
